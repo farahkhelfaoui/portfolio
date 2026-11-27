@@ -17,3 +17,5 @@ python tout_lancer.py
 
 Chaque dossier produit `data/` (données simulées) et `resultats/` (tableaux et graphique).
 `tout_lancer.py` met aussi à jour les chiffres du portfolio (`../assets/resultats.js`).
+
+Après `tout_lancer.py`, lancer `python outils/etudes.py` (depuis la racine) pour régénérer les études de cas.

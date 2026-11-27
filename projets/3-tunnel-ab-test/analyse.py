@@ -60,7 +60,8 @@ def main() -> dict:
     for nom, seuil in [("Passage à la fiche produit", 1), ("Achat", 4)]:
         x = df.etape_max.ge(seuil).groupby(df.variante).sum()
         p_val, ic = test_proportions(x["A"], n["A"], x["B"], n["B"])
-        tests.append({"mesure": nom, "taux_a": round(100 * x["A"] / n["A"], 2),
+        tests.append({"mesure": nom, "n_a": int(n["A"]), "x_a": int(x["A"]), "n_b": int(n["B"]), "x_b": int(x["B"]),
+                      "taux_a": round(100 * x["A"] / n["A"], 2),
                       "taux_b": round(100 * x["B"] / n["B"], 2),
                       "ic_bas": round(100 * ic[0], 2), "ic_haut": round(100 * ic[1], 2),
                       "p_value": float(f"{p_val:.2g}")})

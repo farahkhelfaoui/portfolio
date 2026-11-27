@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="What does each channel return per euro spent? | Farah Khelfaoui">Quel canal rapporte pour chaque euro dépensé ? | Farah Khelfaoui</title>
+<meta name="description" content="Tester par paliers un transfert de budget du Display vers Search, avec une règle d&#x27;arrêt sur le coût par acquisition.">
+<meta name="theme-color" content="#333a1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="etude">
+<div class="haut">
+  <nav class="cadre" aria-label="Navigation">
+    <a class="marque" href="../index.html">Farah Khelfaoui</a>
+    <a class="retour" href="../index.html#projets" data-en="All projects">Tous les projets</a>
+    <span class="langues" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></span>
+  </nav>
+</div>
+<header class="tete">
+  <div class="cadre">
+    <p class="sujet" data-en="Media performance">Performance média</p>
+    <h1 data-en="What does each channel return per euro spent?">Quel canal rapporte pour chaque euro dépensé ?</h1>
+    <div class="decision"><h2 data-en="Recommendation">La recommandation</h2><p data-en="Test moving budget from Display to Search in steps, with a stop rule on cost per acquisition.">Tester par paliers un transfert de budget du Display vers Search, avec une règle d&#x27;arrêt sur le coût par acquisition.</p></div>
+    <ul class="cles"><li><strong data-en="€6.14">6,14 €</strong><span data-en="attributed revenue per euro on Search">de revenu attribué par euro sur Search</span></li><li><strong data-en="€0.61">0,61 €</strong><span data-en="per euro on Display">par euro sur le Display</span></li><li><strong data-en="€80.99">80,99 €</strong><span data-en="per acquisition on Display, vs €9.77 on Search">par acquisition en Display, contre 9,77 € sur Search</span></li></ul>
+    <p class="avis" data-en="Personal project on simulated data.">Projet personnel sur données simulées.</p>
+  </div>
+</header>
+<main class="cadre"><section class="partie"><h2 data-en="Context">Le contexte</h2><div><p data-en="Practice case: a marketing team splits its budget across four channels and wants to know which to strengthen.">Cas d&#x27;école : une équipe marketing répartit son budget entre quatre canaux et veut savoir lequel renforcer.</p></div></section><section class="partie"><h2 data-en="Data and checks">Les données et les contrôles</h2><div><ul><li data-en="Six months of daily statistics on four channels, simulated, with deliberate defects.">Six mois de statistiques quotidiennes sur quatre canaux, simulées, avec des défauts volontaires.</li><li data-en="748 raw rows, 728 kept: 12 duplicates and 8 missing or negative spend values removed.">748 lignes brutes, 728 conservées : 12 doublons et 8 dépenses manquantes ou négatives écartés.</li><li data-en="Divisions by zero are neutralised in the queries.">Les divisions par zéro sont neutralisées dans les requêtes.</li></ul></div></section><section class="partie"><h2 data-en="Analysis">L&#x27;analyse</h2><div><figure><figcaption data-en="Attributed revenue per €1 spent (ROAS)">Revenu attribué pour 1 € dépensé (ROAS)</figcaption><p class="note" data-en="Simulated data.">Données simulées.</p><div class="barres"><div class="ligne"><span data-en="Email">E-mail</span><span class="piste"><span class="barre" style="width:100.00%"></span></span><span class="valeur" data-en="28.82">28,82</span></div><div class="ligne fort"><span data-en="Search">Search</span><span class="piste"><span class="barre" style="width:21.30%"></span></span><span class="valeur" data-en="6.14">6,14</span></div><div class="ligne"><span data-en="Social ads">Réseaux sociaux</span><span class="piste"><span class="barre" style="width:6.56%"></span></span><span class="valeur" data-en="1.89">1,89</span></div><div class="ligne"><span data-en="Display">Display</span><span class="piste"><span class="barre" style="width:2.12%"></span></span><span class="valeur" data-en="0.61">0,61</span></div></div></figure><div class="defile"><table><tr><th data-en="Channel">Canal</th><th data-en="Spend">Dépense</th><th data-en="Attributed revenue">Revenu attribué</th><th data-en="CTR">CTR</th><th data-en="Conversion">Conversion</th><th data-en="CPA">CPA</th><th data-en="ROAS">ROAS</th></tr><tr><td data-en="Email">E-mail</td><td data-en="€4,523">4 523 €</td><td data-en="€130,365">130 365 €</td><td data-en="3.00%">3,00 %</td><td data-en="3.51%">3,51 %</td><td data-en="€1.90">1,90 €</td><td data-en="28.82">28,82</td></tr><tr><td data-en="Search">Search</td><td data-en="€40,294">40 294 €</td><td data-en="€247,399">247 399 €</td><td data-en="4.50%">4,50 %</td><td data-en="4.10%">4,10 %</td><td data-en="€9.77">9,77 €</td><td data-en="6.14">6,14</td></tr><tr><td data-en="Social ads">Réseaux sociaux</td><td data-en="€32,681">32 681 €</td><td data-en="€61,628">61 628 €</td><td data-en="1.20%">1,20 %</td><td data-en="2.14%">2,14 %</td><td data-en="€27.39">27,39 €</td><td data-en="1.89">1,89</td></tr><tr><td data-en="Display">Display</td><td data-en="€16,765">16 765 €</td><td data-en="€10,252">10 252 €</td><td data-en="0.40%">0,40 %</td><td data-en="1.08%">1,08 %</td><td data-en="€80.99">80,99 €</td><td data-en="0.61">0,61</td></tr></table></div><h3 data-en="ROAS month by month">ROAS mois par mois</h3><div class="defile"><table><tr><th data-en="Channel">Canal</th><th data-en="May">mai</th><th data-en="Jun">juin</th><th data-en="Jul">juil.</th><th data-en="Aug">août</th><th data-en="Sep">sept.</th><th data-en="Oct">oct.</th></tr><tr><td data-en="Email">E-mail</td><td data-en="29.52">29,52</td><td data-en="28.34">28,34</td><td data-en="28.54">28,54</td><td data-en="29.73">29,73</td><td data-en="27.49">27,49</td><td data-en="29.31">29,31</td></tr><tr><td data-en="Search">Search</td><td data-en="6.07">6,07</td><td data-en="6.30">6,30</td><td data-en="6.11">6,11</td><td data-en="6.13">6,13</td><td data-en="5.93">5,93</td><td data-en="6.31">6,31</td></tr><tr><td data-en="Social ads">Réseaux sociaux</td><td data-en="1.77">1,77</td><td data-en="2.24">2,24</td><td data-en="1.74">1,74</td><td data-en="1.91">1,91</td><td data-en="1.83">1,83</td><td data-en="1.86">1,86</td></tr><tr><td data-en="Display">Display</td><td data-en="0.59">0,59</td><td data-en="0.67">0,67</td><td data-en="0.56">0,56</td><td data-en="0.74">0,74</td><td data-en="0.72">0,72</td><td data-en="0.41">0,41</td></tr></table></div></div></section><section class="partie"><h2 data-en="Proposed action plan">Le plan d&#x27;action proposé</h2><div><ol><li data-en="Move 20% of the Display budget to Search, about €559 a month, for four weeks.">Déplacer 20 % du budget Display vers Search, soit environ 559 € par mois, pendant quatre semaines.</li><li data-en="Set the highest acceptable Search cost per acquisition before the test, and roll back if it is exceeded.">Fixer avant le test le coût par acquisition maximal accepté sur Search, et revenir en arrière s&#x27;il est dépassé.</li><li data-en="Run an incrementality test on what Display really adds before any deeper cut.">Vérifier avec un test d&#x27;incrémentalité ce que le Display apporte réellement avant toute coupe plus forte.</li></ol></div></section><section class="partie"><h2 data-en="Limits">Les limites</h2><div><ul><li data-en="Attributed revenue is not incremental revenue.">Le revenu attribué n&#x27;est pas le revenu incrémental.</li><li data-en="A channel&#x27;s return often falls as its budget grows: current ROAS does not extend in a straight line.">Le rendement d&#x27;un canal baisse souvent quand on augmente son budget : le ROAS actuel ne se prolonge pas en ligne droite.</li><li data-en="Email reaches existing customers and its volume is capped by the list.">L&#x27;e-mail touche des clients déjà acquis et son volume est limité par la liste.</li><li data-en="ROAS ignores margin.">Le ROAS ne tient pas compte de la marge.</li></ul></div></section><section class="partie"><h2 data-en="Code">Le code</h2><div><details class="code"><summary data-en="Show the SQL queries">Afficher les requêtes SQL</summary><pre><code>-- name: nettoyage
+-- Supprime les doublons exacts et écarte les lignes incohérentes.
+SELECT DISTINCT *
+FROM campagnes_brutes
+WHERE depense IS NOT NULL
+  AND depense &gt;= 0
+  AND clics &lt;= impressions;
+
+-- name: performance_canal
+-- NULLIF évite les divisions par zéro.
+SELECT
+    canal,
+    ROUND(SUM(depense), 0)                                   AS depense,
+    ROUND(SUM(revenu), 0)                                    AS revenu_attribue,
+    ROUND(100.0 * SUM(clics)       / NULLIF(SUM(impressions), 0), 2) AS ctr_pct,
+    ROUND(100.0 * SUM(conversions) / NULLIF(SUM(clics), 0), 2)       AS conversion_pct,
+    ROUND(SUM(depense) / NULLIF(SUM(clics), 0), 2)           AS cpc,
+    ROUND(SUM(depense) / NULLIF(SUM(conversions), 0), 2)     AS cpa,
+    ROUND(SUM(revenu)  / NULLIF(SUM(depense), 0), 2)         AS roas
+FROM campagnes
+GROUP BY canal
+ORDER BY roas DESC;
+
+-- name: tendance_mensuelle
+WITH mois AS (
+    SELECT substr(date, 1, 7) AS mois, canal,
+           SUM(revenu) / NULLIF(SUM(depense), 0) AS roas
+    FROM campagnes
+    GROUP BY 1, 2
+)
+SELECT mois, canal,
+       ROUND(roas, 2) AS roas,
+       ROUND(roas - LAG(roas) OVER (PARTITION BY canal ORDER BY mois), 2) AS variation
+FROM mois
+ORDER BY canal, mois;</code></pre></details><p class="liens"><a href="../projets/2-performance-campagnes/requetes.sql" data-code data-en="View the full file">Voir le fichier complet</a></p></div></section>
+<nav class="voisins" aria-label="Autres études"><a href="segmentation.html"><span data-en="Previous case study">Étude précédente</span><strong data-en="Which customers should we keep or win back?">Quels clients faut-il garder ou reconquérir ?</strong></a><a href="ab-test.html"><span data-en="Next case study">Étude suivante</span><strong data-en="Does the new landing page really sell more?">La nouvelle page d&#x27;arrivée vend-elle vraiment mieux ?</strong></a></nav>
+</main>
+<footer class="bas"><div class="cadre"><a href="../index.html" data-en="Back to the portfolio">Retour au portfolio</a><a href="https://github.com/farahkhelfaoui">GitHub</a></div></footer>
+<script src="../assets/etude.js"></script>
+</body>
+</html>

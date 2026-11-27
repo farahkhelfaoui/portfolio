@@ -1,5 +1,7 @@
 # Projets data marketing — Farah Khelfaoui
 
+**[Voir le portfolio en ligne](https://farahkhelfaoui.github.io/portfolio/)**
+
 Trois questions marketing traitées avec SQL et Python. **Toutes les données sont simulées** (graine fixe) : les chiffres montrent la méthode, pas les résultats d'une entreprise réelle.
 
 | Question | Projet |

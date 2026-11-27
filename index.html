@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farah Khelfaoui, data marketing analyst</title>
+<meta name="description" content="Portfolio de Farah Khelfaoui : segmentation client, performance des campagnes et tests A/B, avec SQL et Python.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234a1d36'/><path d='M9 6v20M16 12v14M23 9v17' stroke='%23d9b866' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bordeaux:#4a1d36; --olive:#8d9262; --olive-fonce:#555c36; --olive-pale:#e3e5d3;
+  --chemise:#fcfbf8; --or:#d9b866; --encre:#2b1f27; --gris:#6c6168; --ligne:#d9d6cc;
+  --titre:"Bodoni Moda",Didot,Georgia,serif; --texte:"Hanken Grotesk",system-ui,sans-serif;
+  /* le fil du gilet : la rayure tailleur */
+  --rayure:repeating-linear-gradient(90deg,transparent 0 21px,rgba(255,225,238,.15) 21px 22px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--chemise);color:var(--encre);font:400 1.0625rem/1.6 var(--texte)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+h1,h2{font-family:var(--titre);font-weight:500;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.5vw,3.4rem);color:var(--bordeaux);margin-bottom:2.5rem}
+h3{font-size:1.15rem;line-height:1.3}
+p{max-width:62ch}
+.cadre{width:min(1140px,100% - 40px);margin-inline:auto}
+section.bloc{padding:clamp(4rem,8vw,7rem) 0}
+
+header{display:grid;grid-template-columns:1.1fr 1fr;min-height:min(92vh,780px)}
+.intro{background:var(--rayure),var(--bordeaux);color:var(--chemise);display:flex;flex-direction:column;padding:28px clamp(20px,5vw,72px) 56px}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:500;font-size:.98rem}
+nav a{text-decoration:none;padding:4px 0}
+nav a:hover{text-decoration:underline}
+.nom{margin-block:auto;padding-top:48px}
+h1{font-size:clamp(3.4rem,7.6vw,6.6rem);letter-spacing:-.01em}
+.nom p.metier{font:500 clamp(1.3rem,2.2vw,1.75rem)/1.3 var(--texte);color:var(--or);margin:18px 0 22px}
+.nom p{max-width:44ch;color:#efe4ea}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.bouton{display:inline-block;padding:13px 26px;border:1px solid var(--or);border-radius:999px;font-weight:700;text-decoration:none}
+.bouton.plein{background:var(--or);color:var(--bordeaux)}
+.bouton:hover{background:var(--chemise);border-color:var(--chemise);color:var(--bordeaux)}
+.portrait{background:radial-gradient(circle at 50% 38%,#a6aa7d,#6d734a 85%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.portrait img{width:min(100%,640px);height:auto;max-height:92%;object-fit:contain;object-position:bottom;display:block}
+
+.projet{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);padding:56px 0;border-top:1px solid var(--ligne)}
+.projet h3{font:500 clamp(1.6rem,2.6vw,2.1rem)/1.2 var(--titre);margin-bottom:18px}
+.projet dl div{margin-bottom:14px}
+.projet dt{font-weight:700;color:var(--olive-fonce)}
+.projet dd{max-width:56ch}
+.outils{margin-top:20px;color:var(--gris)}
+.liens{display:flex;flex-wrap:wrap;gap:20px;margin-top:14px;font-weight:700;color:var(--bordeaux)}
+figure{background:var(--olive-pale);border-radius:4px 40px 4px 4px;padding:clamp(18px,3vw,32px);align-self:start}
+figcaption{font-weight:700;line-height:1.35}
+.note{font-size:.9rem;color:var(--gris);font-weight:400;margin-top:2px}
+.barres{margin-top:22px}
+.ligne{display:grid;grid-template-columns:minmax(96px,34%) 1fr 4.8em;align-items:center;gap:10px;padding:7px 0;position:relative;font-size:.95rem}
+.piste{height:18px}
+.barre{display:block;height:100%;min-width:3px;background:var(--olive-fonce);border-radius:0 4px 4px 0}
+.ligne.fort .barre{background:var(--bordeaux)}
+.ligne.fort{font-weight:700}
+.valeur{text-align:right;font-variant-numeric:tabular-nums}
+.bulle{position:absolute;left:34%;bottom:100%;z-index:2;background:var(--encre);color:#fff;padding:8px 12px;border-radius:6px;font-size:.85rem;font-weight:400;line-height:1.45;opacity:0;pointer-events:none;max-width:66%}
+.ligne:hover .bulle,.ligne:focus-visible .bulle{opacity:1}
+details{margin-top:18px;font-size:.9rem}
+summary{cursor:pointer;font-weight:700}
+.defile{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid #c6c9ae;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+
+.parcours{background:var(--olive-pale)}
+.colonnes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.colonnes>div>h3{font:600 1.5rem var(--titre);color:var(--bordeaux);margin-bottom:8px}
+.etape{padding:22px 0;border-top:1px solid #bfc2a4}
+.date{color:var(--gris);font-size:.95rem}
+
+.certifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;list-style:none}
+.certifs li{border:1px solid var(--bordeaux);outline:1px solid var(--or);outline-offset:-7px;padding:30px 26px;display:flex;flex-direction:column;gap:8px}
+.certifs h3{font:600 1.35rem/1.25 var(--titre);color:var(--bordeaux)}
+.certifs a{margin-top:auto;padding-top:10px;font-weight:700}
+.competences{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:56px}
+.competences h3{color:var(--olive-fonce);margin-bottom:4px}
+
+footer{background:var(--rayure),var(--bordeaux);color:var(--chemise);padding:clamp(4rem,8vw,6.5rem) 0 3rem}
+footer h2{color:var(--chemise);margin-bottom:1.2rem}
+.a-completer{background:#f6dd8f;color:#3a2a08;padding:0 6px;border-radius:3px}
+
+@media (max-width:860px){
+  header{grid-template-columns:1fr;min-height:0}
+  .portrait{order:-1;height:min(100vw,480px)}
+  .portrait img{max-height:94%;height:94%;width:100%}
+  .intro{padding-bottom:48px}
+  .intro nav{margin-top:-6px}
+  .nom{padding-top:34px}
+  .projet,.colonnes{grid-template-columns:1fr}
+}
+@media print{.actions,nav,details{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="intro">
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#certificats">Certificats</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nom">
+      <h1>Farah<br>Khelfaoui</h1>
+      <p class="metier">Data marketing analyst</p>
+      <p>Je transforme les données clients et campagnes en décisions marketing, avec SQL, Python et une formation en IA et data science complétée par le web marketing.</p>
+      <div class="actions">
+        <a class="bouton plein" href="#projets">Voir mes projets</a>
+        <a class="bouton" href="#contact">Me contacter</a>
+      </div>
+    </div>
+  </div>
+  <div class="portrait"><img src="assets/farah.webp" alt="Portrait de Farah Khelfaoui" width="876" height="908"></div>
+</header>
+
+<main>
+<section class="bloc" id="projets">
+  <div class="cadre">
+    <h2>Trois questions marketing, trois réponses par la donnée</h2>
+
+    <article class="projet">
+      <div>
+        <h3>Quels clients faut-il garder ou reconquérir ?</h3>
+        <dl>
+          <div><dt>Méthode</dt><dd>Segmentation RFM (récence, fréquence, montant) en SQL sur 2 000 clients, avec contrôle des totaux.</dd></div>
+          <div><dt>Résultat</dt><dd>Les Champions sont 9,5 % des clients pour 28,2 % du chiffre d'affaires. Les clients à réactiver en pèsent presque autant : 27,6 %.</dd></div>
+          <div><dt>Recommandation</dt><dd>Lancer d'abord la reconquête, avec un groupe témoin pour mesurer son effet réel.</dd></div>
+        </dl>
+        <p class="outils">Segmentation client. SQL, Python, pandas.</p>
+        <p class="liens"><a href="projets/1-segmentation-rfm/README.md">Lire l'étude</a><a href="projets/1-segmentation-rfm/requetes.sql">Voir le SQL</a></p>
+      </div>
+      <figure data-graphique="rfm"></figure>
+    </article>
+
+    <article class="projet">
+      <div>
+        <h3>Quel canal rapporte pour chaque euro dépensé ?</h3>
+        <dl>
+          <div><dt>Méthode</dt><dd>Nettoyage de 748 lignes de campagnes, puis CTR, coût par acquisition et ROAS sur six mois.</dd></div>
+          <div><dt>Résultat</dt><dd>Search rend 6,14 € par euro, le Display 0,61 €. L'e-mail est très rentable, mais son volume est limité à la liste existante.</dd></div>
+          <div><dt>Recommandation</dt><dd>Déplacer par paliers du budget Display vers Search, en surveillant le coût par acquisition.</dd></div>
+        </dl>
+        <p class="outils">Performance média. SQL, fonctions de fenêtre, Python.</p>
+        <p class="liens"><a href="projets/2-performance-campagnes/README.md">Lire l'étude</a><a href="projets/2-performance-campagnes/requetes.sql">Voir le SQL</a></p>
+      </div>
+      <figure data-graphique="campagnes"></figure>
+    </article>
+
+    <article class="projet">
+      <div>
+        <h3>La nouvelle page d'arrivée vend-elle vraiment mieux ?</h3>
+        <dl>
+          <div><dt>Méthode</dt><dd>Tunnel en cinq étapes et test A/B sur 40 000 sessions, avec intervalle de confiance à 95 %.</dd></div>
+          <div><dt>Résultat</dt><dd>La page B amène plus de visiteurs sur les fiches produit (60,0 % contre 54,3 %). L'écart sur les achats n'est pas significatif (p = 0,24).</dd></div>
+          <div><dt>Recommandation</dt><dd>Ne pas promettre de ventes en plus et corriger d'abord le paiement mobile : 47,7 % de réussite contre 64,2 % sur ordinateur.</dd></div>
+        </dl>
+        <p class="outils">Conversion et expérimentation. Python, test statistique.</p>
+        <p class="liens"><a href="projets/3-tunnel-ab-test/README.md">Lire l'étude</a><a href="projets/3-tunnel-ab-test/analyse.py">Voir le code</a></p>
+      </div>
+      <figure data-graphique="tunnel"></figure>
+    </article>
+  </div>
+</section>
+
+<section class="bloc parcours" id="parcours">
+  <div class="cadre">
+    <h2>Parcours</h2>
+    <div class="colonnes">
+      <div>
+        <h3>Expérience chez BMT</h3>
+        <div class="etape">
+          <h3>Projet de fin d'études, vision par ordinateur et data engineering</h3>
+          <p class="date">BMT, port de Béjaïa. 2026</p>
+          <p>Chaîne automatisée de détection et de lecture des plaques d'immatriculation et des codes conteneurs (YOLO, CNN/CRNN), avec préparation des données et évaluation des modèles.</p>
+        </div>
+        <div class="etape">
+          <h3>Stage en développement logiciel</h3>
+          <p class="date">BMT, Béjaïa. Juin à août 2025</p>
+          <p>Plateforme web de gestion des accès au port : modèle de données relationnel, suivi en temps réel et droits par rôle (Python, Django, SQL).</p>
+        </div>
+      </div>
+      <div>
+        <h3>Formation</h3>
+        <div class="etape">
+          <h3>Master en web marketing</h3>
+          <p class="date">ISDBA, Paris La Défense. Depuis septembre 2026</p>
+          <p>Marketing digital, comportement du consommateur, stratégie de prix et décision fondée sur les données.</p>
+        </div>
+        <div class="etape">
+          <h3>Ingénieur d'État et Master en IA et data science</h3>
+          <p class="date">ESTIN, Béjaïa. À partir de 2021</p>
+          <p>Double diplôme en intelligence artificielle et science des données.</p>
+        </div>
+        <div class="etape">
+          <h3>Baccalauréat, filière mathématiques</h3>
+          <p class="date">Lycée Hamadia, Béjaïa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="certificats">
+  <div class="cadre">
+    <h2>Certificats DataCamp</h2>
+    <ul class="certifs">
+      <li><h3>Associate Data Scientist in Python</h3><p>90 heures, 21 novembre 2025</p><p class="date">Certificat n° 749,570</p><a href="assets/certificats/datacamp-associate-data-scientist-python.pdf">Ouvrir le certificat</a></li>
+      <li><h3>Associate Data Analyst in SQL</h3><p>39 heures, 21 novembre 2025</p><p class="date">Certificat n° 749,387</p><a href="assets/certificats/datacamp-associate-data-analyst-sql.pdf">Ouvrir le certificat</a></li>
+      <li><h3>Data Analyst in Python</h3><p>36 heures, 18 novembre 2025</p><p class="date">Certificat n° 747,723</p><a href="assets/certificats/datacamp-data-analyst-python.pdf">Ouvrir le certificat</a></li>
+    </ul>
+    <div class="competences">
+      <div><h3>Analyse</h3><p>SQL, Python, pandas, statistiques, tests A/B</p></div>
+      <div><h3>Marketing</h3><p>Segmentation client, ROAS et coût par acquisition, tunnel de conversion, stratégie de prix</p></div>
+      <div><h3>Data et développement</h3><p>Modélisation de données, Django, apprentissage automatique, vision par ordinateur</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="cadre">
+    <h2>Parlons de vos données</h2>
+    <p>GitHub : <a href="https://github.com/farahkhelfaoui">github.com/farahkhelfaoui</a></p>
+  </div>
+</footer>
+
+<script src="assets/resultats.js"></script>
+<script>
+(() => {
+  const R = window.RESULTATS;
+  if (!R) return;
+  const n = (v, d = 1) => Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const el = (tag, classe, texte) => {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  };
+
+  function dessiner(cle, { titre, lignes, fort, tableau }) {
+    const fig = document.querySelector(`[data-graphique="${cle}"]`);
+    const cap = el("figcaption", "", titre);
+    cap.append(el("p", "note", "Données simulées : ce projet montre la méthode."));
+    const barres = el("div", "barres");
+    const max = Math.max(...lignes.map(l => l.v));
+    lignes.forEach(l => {
+      const row = el("div", "ligne" + (fort.includes(l.nom) ? " fort" : ""));
+      row.tabIndex = 0;
+      row.setAttribute("aria-label", `${l.nom} : ${l.texte}. ${l.detail}`);
+      const piste = el("span", "piste"), b = el("span", "barre");
+      b.style.width = (100 * l.v / max) + "%";
+      piste.append(b);
+      row.append(el("span", "", l.nom), piste, el("span", "valeur", l.texte), el("span", "bulle", l.detail));
+      barres.append(row);
+    });
+    const det = el("details"), boite = el("div", "defile"), t = el("table");
+    tableau.forEach((ligne, i) => {
+      const tr = el("tr");
+      ligne.forEach(c => tr.append(el(i ? "td" : "th", "", c)));
+      t.append(tr);
+    });
+    boite.append(t);
+    det.append(el("summary", "", "Voir le tableau"), boite);
+    fig.append(cap, barres, det);
+  }
+
+  const seg = R.rfm.segments;
+  dessiner("rfm", {
+    titre: "Part du chiffre d'affaires par segment",
+    fort: ["Champions", "À réactiver"],
+    lignes: seg.map(s => ({ nom: s.segment, v: s.part_ca, texte: n(s.part_ca) + " %", detail: `${s.clients} clients. Action : ${s.action}.` })),
+    tableau: [["Segment", "Clients", "Part du CA", "Récence (j)"], ...seg.map(s => [s.segment, n(s.clients, 0), n(s.part_ca) + " %", n(s.recence_moyenne, 0)])]
+  });
+
+  const can = R.campagnes.canaux;
+  dessiner("campagnes", {
+    titre: "Revenu attribué pour 1 € dépensé (ROAS)",
+    fort: ["Search"],
+    lignes: can.map(c => ({ nom: c.canal, v: c.roas, texte: n(c.roas, 2), detail: `Dépense ${n(c.depense, 0)} €. Coût par acquisition ${n(c.cpa, 2)} €.` })),
+    tableau: [["Canal", "Dépense", "CTR", "CPA", "ROAS"], ...can.map(c => [c.canal, n(c.depense, 0) + " €", n(c.ctr_pct, 2) + " %", n(c.cpa, 2) + " €", n(c.roas, 2)])]
+  });
+
+  const tun = R.tunnel.tunnel;
+  dessiner("tunnel", {
+    titre: "Sessions restantes à chaque étape",
+    fort: ["Achat"],
+    lignes: tun.map((e, i) => ({ nom: e.etape, v: e.part_des_visites, texte: n(e.part_des_visites) + " %", detail: `${n(e.sessions, 0)} sessions` + (i ? `, ${n(e.passage)} % depuis l'étape précédente.` : ".") })),
+    tableau: [["Mesure", "Page A", "Page B", "p"], ...R.tunnel.tests.map(t => [t.mesure, n(t.taux_a, 2) + " %", n(t.taux_b, 2) + " %", t.p_value < 0.001 ? "< 0,001" : n(t.p_value, 2)])]
+  });
+})();
+</script>
+<script>
+// En ligne sur GitHub Pages, les études et le code s'ouvrent dans la vue lisible de GitHub.
+if (location.hostname.endsWith("github.io")) {
+  document.querySelectorAll('a[href^="projets/"]').forEach(a => {
+    a.href = "https://github.com/farahkhelfaoui/portfolio/blob/main/" + a.getAttribute("href");
+  });
+}
+</script>
+</body>
+</html>
